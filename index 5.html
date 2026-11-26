@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Literature Library</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        padding: 30px;
+    }
+
+    h1 {
+        color: #244a78;
+        text-align: center;
+    }
+
+    p {
+        text-align: center;
+        color: #555;
+    }
+
+    h2 {
+        color: #315b85;
+    }
+
+    ul {
+        background-color: white;
+        padding: 25px 45px;
+        border-radius: 10px;
+    }
+
+    li {
+        margin: 12px 0;
+        color: #333;
+    }
+/* Tampilan kartu buku */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+    padding: 20px;
+    background: transparent;
+}
+
+li {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000015;
+    transition: 0.3s;
+}
+
+li:hover {
+    transform: translateY(-5px);
+}
+
+/* Tombol detail */
+li button {
+    display: block;
+    margin-top: 15px;
+    padding: 10px;
+    background: #315b85;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+li button:hover {
+    background: #193b60;
+}.kategori {
+    display: inline-block;
+    background-color: #dceaff;
+    color: #244a78;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+li h3 {
+    color: #244a78;
+    margin-top: 15px;
+}</style></head>
+<script>
+function showDetail(informasi) {
+    alert(informasi);
+}
+</script><body>
+
+    <h1>Smart Literature Library</h1>
+
+    <p>Selamat datang di perpustakaan digital!</p>
+
+    <h2>Daftar Literatur</h2>
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Cari judul literatur..."
+><select id="categoryFilter">
+    <option value="semua">Semua Kategori</option>
+    <option value="BUKU">Buku</option>
+    <option value="JURNAL">Jurnal</option>
+    <option value="ARTIKEL">Artikel</option>
+</select>
+    <h2>Tambah Literatur Baru</h2>
+
+<input
+    type="text"
+    id="bookTitle"
+    placeholder="Masukkan judul literatur"
+>
+
+<input
+    type="text"
+    id="bookDescription"
+    placeholder="Masukkan deskripsi"
+>
+
+<select id="bookCategory">
+    <option value="BUKU">Buku</option>
+    <option value="JURNAL">Jurnal</option>
+    <option value="ARTIKEL">Artikel</option>
+</select>
+
+<button type="button" onclick="addBook()">
+    Tambah Literatur
+</button>
+    <ul id="bookList">
+    <li>
+        <span class="kategori">BUKU</span>
+        <h3>Pengantar Ilmu Perpustakaan</h3>
+        <p>Dasar-dasar ilmu perpustakaan.</p>
+        <button onclick="showDetail('Buku tentang dasar ilmu perpustakaan.')">
+            Lihat Detail
+        </button>
+    </li>
+
+    <li>
+        <span class="kategori">JURNAL</span>
+        <h3>Literasi Digital</h3>
+        <p>Pengetahuan tentang teknologi digital.</p>
+        <button onclick="showDetail('Jurnal tentang literasi digital.')">
+            Lihat Detail
+        </button>
+    </li>
+
+    <li>
+        <span class="kategori">ARTIKEL</span>
+        <h3>Teknologi Informasi</h3>
+        <p>Perkembangan teknologi informasi.</p>
+        <button onclick="showDetail('Artikel tentang teknologi informasi.')">
+            Lihat Detail
+        </button>
+    </li>
+</ul>
+    <li>
+        Pengantar Ilmu Perpustakaan
+        <button onclick="showDetail('Buku tentang dasar ilmu perpustakaan.')">
+            Lihat Detail
+        </button>
+    </li>
+
+    <li>
+        Literasi Digital
+        <button onclick="showDetail('Buku tentang kemampuan menggunakan teknologi digital.')">
+            Lihat Detail
+        </button>
+    </li>
+
+    <li>
+        Teknologi Informasi
+        <button onclick="showDetail('Buku tentang perkembangan teknologi informasi.')">
+            Lihat Detail
+        </button>
+    </li>
+</ul>
+    </ul>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", function() {
+        let keyword = searchInput.value.toLowerCase();
+
+        let books = document.querySelectorAll("li");
+
+        books.forEach(function(book) {
+            let title = book.textContent.toLowerCase();
+
+            if (title.includes(keyword)) {
+                book.style.display = "";
+            } else {86
+                book.style.display = "none";
+            }
+        });
+    });
+
+
+</script>*
+</script></body>
+</html>
+
+</style>
